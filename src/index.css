@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 24 18% 8%;
+    --foreground: 36 38% 90%;
+
+    --card: 30 22% 13%;
+    --card-foreground: 36 38% 90%;
+
+    --popover: 30 22% 13%;
+    --popover-foreground: 36 38% 90%;
+
+    --primary: 42 52% 54%;
+    --primary-foreground: 24 18% 8%;
+
+    --secondary: 24 20% 11%;
+    --secondary-foreground: 36 38% 90%;
+
+    --muted: 30 12% 30%;
+    --muted-foreground: 30 14% 47%;
+
+    --accent: 28 56% 56%;
+    --accent-foreground: 24 18% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 42 52% 54% / 0.15;
+    --input: 42 52% 54% / 0.2;
+    --ring: 42 52% 54%;
+
+    --radius: 0.25rem;
+
+    --gold: 42 52% 54%;
+    --gold-light: 40 64% 69%;
+    --amber: 28 56% 56%;
+    --cream: 36 38% 90%;
+    --brown-rich: 30 43% 29%;
+    --espresso: 24 18% 8%;
+    --wood-dark: 24 20% 11%;
+    --wood-mid: 30 22% 13%;
+
+    --sidebar-background: 24 20% 11%;
+    --sidebar-foreground: 36 38% 90%;
+    --sidebar-primary: 42 52% 54%;
+    --sidebar-primary-foreground: 24 18% 8%;
+    --sidebar-accent: 30 22% 13%;
+    --sidebar-accent-foreground: 36 38% 90%;
+    --sidebar-border: 42 52% 54% / 0.15;
+    --sidebar-ring: 42 52% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .font-cinzel {
+    font-family: 'Cinzel Decorative', serif;
+  }
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-bebas {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+  .font-jost {
+    font-family: 'Jost', sans-serif;
+  }
+
+  .gold-text {
+    color: hsl(var(--gold));
+  }
+  .gold-light-text {
+    color: hsl(var(--gold-light));
+  }
+  .cream-text {
+    color: hsl(var(--cream));
+  }
+  .muted-warm {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .gold-border {
+    border: 1px solid hsl(var(--border));
+  }
+  .gold-border-solid {
+    border: 1px solid hsl(var(--gold));
+  }
+
+  .bg-espresso {
+    background-color: hsl(var(--espresso));
+  }
+  .bg-wood-dark {
+    background-color: hsl(var(--wood-dark));
+  }
+  .bg-wood-mid {
+    background-color: hsl(var(--wood-mid));
+  }
+
+  .noise-overlay {
+    position: relative;
+  }
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .gold-glow {
+    background: radial-gradient(
+      ellipse 50% 40% at 50% 50%,
+      hsl(var(--gold) / 0.15) 0%,
+      hsl(var(--gold) / 0.05) 40%,
+      transparent 70%
+    );
+  }
+
+  .gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .gold-divider::before,
+  .gold-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent);
+  }
+
+  .section-label {
+    @apply font-bebas tracking-[0.3em] text-sm;
+    color: hsl(var(--gold));
+  }
+
+  .wood-texture-bg {
+    background-image: 
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        hsl(var(--gold) / 0.02) 2px,
+        hsl(var(--gold) / 0.02) 4px
+      );
+  }
+
+  .barber-pole-stripe {
+    background: repeating-linear-gradient(
+      45deg,
+      hsl(0 80% 45%),
+      hsl(0 80% 45%) 10px,
+      hsl(0 0% 95%) 10px,
+      hsl(0 0% 95%) 20px,
+      hsl(220 70% 45%) 20px,
+      hsl(220 70% 45%) 30px
+    );
+    background-size: 42.43px 42.43px;
+    animation: pole-spin 2s linear infinite;
+  }
+
+  @keyframes pole-spin {
+    from { background-position: 0 0; }
+    to { background-position: 0 42.43px; }
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(8px); }
+  }
+
+  .scroll-indicator {
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes float-subtle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  .float-animation {
+    animation: float-subtle 6s ease-in-out infinite;
+  }
+}
